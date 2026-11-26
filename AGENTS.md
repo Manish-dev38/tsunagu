@@ -12,6 +12,10 @@ Five canonical triage roles, defaults as-is: `needs-triage`, `needs-info`, `read
 
 Single-context: root `CONTEXT.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
+### Guardrails
+
+Agent rules — tool allowlist, approval gate, untrusted tool data, budgets — live in `docs/guardrails.md`.
+
 ---
 
 # Ponytail, lazy senior dev mode
