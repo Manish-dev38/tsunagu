@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/montserrat";
-@import "@fontsource-variable/onest";
 @import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -59,6 +58,14 @@
   --warn: oklch(0.62 0.12 85);
   --bad: oklch(0.58 0.2 25);
   --special: oklch(0.55 0.14 300);
+
+  /* type scale: one place to change size/rhythm app-wide */
+  --text-chat: 15px;
+  --leading-chat: 1.65;
+  --gap-chat: 10px;
+  --text-row: 14px;
+  --text-meta: 13px;
+  --text-stamp: 11.5px;
 }
 
 @theme inline {
@@ -105,7 +112,6 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --font-manrope: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-montserrat: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-onest: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, sans-serif;
   --animate-chai-spin: chai-spin 4s linear infinite;
   --animate-chai-pop: chai-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-chai-fade: chai-fade 0.15s ease;
@@ -372,7 +378,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 4px 8px;
-  font-family: var(--font-onest);
+  font-family: var(--font-sans);
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -586,9 +592,9 @@ button.chip { cursor: pointer; }
 }
 .msg [data-slot="avatar-fallback"].text-highlight { color: var(--highlight); }
 .msg-body { min-width: 0; }
-.msg-who { font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
-.msg-text { font-size: 13.5px; color: color-mix(in oklch, var(--foreground) 88%, var(--muted-foreground)); white-space: pre-wrap; }
-.msg-text + .msg-text { margin-top: 8px; }
+.msg-who { font-size: var(--text-meta); font-weight: 700; margin-bottom: 3px; }
+.msg-text { font-size: var(--text-chat); line-height: var(--leading-chat); color: color-mix(in oklch, var(--foreground) 88%, var(--muted-foreground)); white-space: pre-wrap; }
+.msg-text + .msg-text { margin-top: var(--gap-chat); }
 .msg.user { flex-direction: row-reverse; }
 .msg.user .msg-body { text-align: left; }
 .msg.user .msg-bubble {
@@ -603,12 +609,12 @@ button.chip { cursor: pointer; }
 .proposal { padding: 16px 18px; max-width: 680px; }
 .proposal-head { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
 .kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: 13px; margin: 8px 0; }
-.kv dt { color: var(--muted-foreground); font-size: 12.5px; padding-top: 1px; }
+.kv dt { color: var(--muted-foreground); font-size: var(--text-meta); padding-top: 1px; }
 .kv dd { margin: 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .proposal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .proposal-form { display: grid; gap: 10px; margin-top: 12px; }
 .proposal-form .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.notify-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted-foreground); }
+.notify-row { display: flex; align-items: center; gap: 8px; font-size: var(--text-meta); color: var(--muted-foreground); }
 .field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted-foreground); margin-bottom: 5px; }
 
 /* status text + dot, never a coloured pill */
@@ -682,7 +688,7 @@ button.chip { cursor: pointer; }
   white-space: nowrap;
   max-width: 460px;
 }
-time.timestamp { font-size: 11.5px; color: var(--muted-foreground); font-family: var(--font-mono); }
+time.timestamp { font-size: var(--text-stamp); color: var(--muted-foreground); font-family: var(--font-mono); }
 
 .chat-composer { padding-top: 14px; }
 .composer { display: flex; gap: 10px; align-items: center; }
@@ -725,19 +731,19 @@ time.timestamp { font-size: 11.5px; color: var(--muted-foreground); font-family:
   border-radius: var(--radius);
   border-bottom-color: var(--card-edge);
 }
-.mail-row .top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.mail-row .top { display: flex; justify-content: space-between; gap: 10px; font-size: var(--text-row); }
 .mail-row .from { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mail-row.unread .from { color: var(--foreground); }
 .mail-row .date {
   color: var(--muted-foreground);
-  font-size: 11.5px;
+  font-size: var(--text-stamp);
   flex: none;
   font-family: var(--font-mono);
 }
-.mail-row .subject { font-size: 13px; margin: 3px 0 2px; color: var(--muted-foreground); }
+.mail-row .subject { font-size: var(--text-row); margin: 3px 0 2px; color: var(--muted-foreground); }
 .mail-row.unread .subject { color: var(--foreground); font-weight: 700; }
 .mail-row .snippet {
-  font-size: 12.5px;
+  font-size: var(--text-meta);
   color: var(--muted-foreground);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -764,9 +770,9 @@ time.timestamp { font-size: 11.5px; color: var(--muted-foreground); font-family:
   font-weight: 600;
   margin-bottom: 10px;
 }
-.mail-meta { font-size: 12.5px; color: var(--muted-foreground); margin-bottom: 4px; }
+.mail-meta { font-size: var(--text-meta); color: var(--muted-foreground); margin-bottom: 4px; }
 .mail-body {
-  font-size: 13.5px;
+  font-size: var(--text-row);
   margin-top: 16px;
   color: color-mix(in oklch, var(--foreground) 90%, var(--muted-foreground));
 }
@@ -788,9 +794,9 @@ time.timestamp { font-size: 11.5px; color: var(--muted-foreground); font-family:
 .compose-card { padding: 16px; margin-bottom: 16px; animation: chai-fade 240ms ease both; }
 
 .textarea { height: auto; padding: 9px 12px; resize: vertical; min-height: 84px; line-height: 1.5; }
-.tiny { font-size: 11.5px; }
+.tiny { font-size: var(--text-stamp); }
 .muted { color: var(--muted-foreground); }
-.small { font-size: 12.5px; }
+.small { font-size: var(--text-meta); }
 
 /* --------------------------------------------------------------------------
    Calendar

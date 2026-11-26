@@ -166,7 +166,9 @@ export default function InboxPage() {
   const virtualizer = useVirtualizer({
     count: emails.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: () => 80,
+    // rows wrap their subject, so 80px is only the guess; measureElement below
+    // reports the real height (a fixed estimate overlapped every taller row)
+    estimateSize: () => 92,
     overscan: 14,
   });
 
@@ -316,6 +318,8 @@ export default function InboxPage() {
                   return (
                     <div
                       key={vi.key}
+                      data-index={vi.index}
+                      ref={virtualizer.measureElement}
                       style={{ position: "absolute", top: 0, left: 0, width: "100%", transform: `translateY(${vi.start}px)` }}
                     >
                       <button
