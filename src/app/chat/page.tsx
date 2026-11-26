@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/provider";
+import { MessageText } from "./message-text";
 import { ProposalCard } from "./proposal-card";
 
 const COLLAPSED_KEY = "tsunagu-chat-list-collapsed";
@@ -50,7 +51,7 @@ function MessageRow({
   content: string;
 }) {
   const isUser = role === "user";
-  // the agent's replies read as paragraphs; a blank line separates them
+  // the user's text keeps its own line breaks; agent replies are markdown
   const paragraphs = content.split(/\n{2,}/);
   return (
     <div className={cn("msg", isUser ? "user" : "agent")}>
@@ -66,11 +67,15 @@ function MessageRow({
       <div className="msg-body">
         <div className="msg-who">{isUser ? "You" : "Tsunagu"}</div>
         <div className="msg-bubble">
-          {paragraphs.map((paragraph, index) => (
-            <p key={index} className="msg-text">
-              {paragraph}
-            </p>
-          ))}
+          {isUser ? (
+            paragraphs.map((paragraph, index) => (
+              <p key={index} className="msg-text">
+                {paragraph}
+              </p>
+            ))
+          ) : (
+            <MessageText content={content} />
+          )}
         </div>
       </div>
     </div>
