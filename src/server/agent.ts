@@ -12,7 +12,8 @@ const MAX_ITERATIONS = 8;
 // per-turn budget: a looping or manipulated model cannot burn tool calls or
 // wall-clock time past these, on top of the iteration cap
 const MAX_TOOL_CALLS = 12;
-const TURN_DEADLINE_MS = 60_000;
+// under the 60s function cap on Vercel the turn must stop first, or the stream dies mid-sentence
+const TURN_DEADLINE_MS = process.env.VERCEL ? 50_000 : 60_000;
 // one newsletter must not consume the turn's context
 const MAX_EMAIL_BODY_CHARS = 6_000;
 

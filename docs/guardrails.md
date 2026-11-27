@@ -23,7 +23,7 @@ Nothing else. The agent has no tool that sends, deletes, archives, labels or wri
 Per turn, on top of `MAX_ITERATIONS = 8`:
 
 - at most 12 tool calls (`MAX_TOOL_CALLS`);
-- at most 60 seconds (`TURN_DEADLINE_MS`).
+- at most 60 seconds (`TURN_DEADLINE_MS`), 50 s on Vercel so the turn ends before the function's 60 s cap.
 
 Exceeding either halts the turn and tells the user the budget was reached. Counters reset each turn.
 

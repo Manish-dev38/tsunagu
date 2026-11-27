@@ -6,7 +6,9 @@ import { Poller } from "@/server/sync/poller";
 // manual Refresh. Register it once on the Node runtime; edge deployments get no
 // long-lived interval, so they keep relying on manual Refresh.
 export async function register() {
-  if (process.env.NEXT_RUNTIME === "edge") return;
+  // shortcut: no background poller on Vercel — every instance would poll and
+  // then freeze, so mail sync there is the manual Refresh only
+  if (process.env.NEXT_RUNTIME === "edge" || process.env.VERCEL) return;
 
   const poller = new Poller(getDb(), [
     { name: "gmail", sync: (tenantId) => new RealCorsair().syncGmail(tenantId) },
